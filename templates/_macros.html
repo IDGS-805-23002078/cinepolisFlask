@@ -1,0 +1,16 @@
+{% macro input_group(label, name, type="text", value="") %}
+<div class="form-group">
+    <label>{{ label }}</label>
+    <input type="{{ type }}" name="{{ name }}" value="{{ value }}" required>
+</div>
+{% endmacro %}
+
+{% macro radio_group(name) %}
+<div class="form-group">
+    <label>Tarjeta Cineco</label>
+    <div>
+        <input type="radio" name="{{ name }}" value="si"> Si
+        <input type="radio" name="{{ name }}" value="no" checked> No
+    </div>
+</div>
+{% endmacro %}

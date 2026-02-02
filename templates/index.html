@@ -1,0 +1,38 @@
+{% extends "layout.html" %}
+{% import "_macros.html" as macros %}
+
+{% block content %}
+<div class="main-container">
+    <h1 class="title-main">Cinépolis</h1>
+
+    <form method="POST">
+        <div class="row-flex">
+            <div class="box">
+                <h3>Entradas</h3>
+                {{ macros.input_group("Nombre", "nombre") }}
+                {{ macros.input_group("Cantidad Compradores", "compradores", "number") }}
+                {{ macros.radio_group("tarjeta") }}
+                {{ macros.input_group("Cantidad De Boletas", "boletos", "number") }}
+            </div>
+
+            <div class="box">
+                <h3>Salidas</h3>
+                <div class="form-group">
+                    <label>Valor a Pagar</label>
+                    <input type="text" value="{{ total if total else '' }}" readonly>
+                </div>
+            </div>
+        </div>
+
+        <div class="acciones">
+            <h3>Acciones</h3>
+            <button type="submit" class="btn-old">Procesar</button>
+            <button type="reset" class="btn-old">Salir</button>
+        </div>
+        
+        {% if error %}
+            <p class="error-msg">{{ error }}</p>
+        {% endif %}
+    </form>
+</div>
+{% endblock %}
